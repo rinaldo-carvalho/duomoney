@@ -86,10 +86,12 @@ function allocation(t) {
 }
 function overview() {
   const t=totals(data,month);
+  const hasBudget=data.budget.some(b=>b.month===month);
+  const hasRefunds=data.refunds.some(r=>r.month===month);
   const recent=data.invoices.filter(i=>i.month===month&&i.confirmed).flatMap(i=>i.items.map(x=>({...x,card:i.card}))).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
   return heading('Visão geral','Acompanhe o mês e os movimentos do casal.',button(icon('plus')+' Novo lançamento','new-entry'))+
-    `<section class="hero"><div class="hero-pattern"></div><div class="hero-main"><div class="hero-label">${icon('wallet')} Saldo livre do mês</div><div class="hero-value">${money(t.balance)}</div><div class="hero-note">Entradas menos despesas confirmadas</div></div>
-    <div class="hero-stats"><div><span>${icon('up')} Entradas</span><strong>${money(t.income)}</strong></div><div><span>${icon('down')} Despesas</span><strong>${money(t.fixed+t.variable)}</strong></div><div><span>${icon('refunds')} A receber</span><strong>${money(t.pending)}</strong></div></div></section>
+    `<section class="hero"><div class="hero-pattern"></div><div class="hero-main"><div class="hero-label">${icon('wallet')} ${hasBudget?'Saldo livre do mês':'Saldo parcial do mês'}</div><div class="hero-value">${money(t.balance)}</div><div class="hero-note">${hasBudget?'Entradas menos despesas confirmadas':'Entradas e despesas fixas não foram importadas'}</div></div>
+    <div class="hero-stats"><div><span>${icon('up')} Entradas</span><strong>${money(t.income)}</strong></div><div><span>${icon('down')} Despesas</span><strong>${money(t.fixed+t.variable)}</strong></div><div><span>${icon('refunds')} ${hasRefunds?'A receber':'Reembolsos · sem dados'}</span><strong>${hasRefunds?money(t.pending):'—'}</strong></div></div></section>
     <div class="insights">${chart()}${allocation(t)}</div>
     <section class="panel recent"><div class="panel-head"><div><div class="section-kicker">MOVIMENTAÇÕES</div><h2>Lançamentos recentes</h2></div>${button('Ver faturas '+icon('right'),'go-invoices','text-button')}</div>
     ${recent.length?itemTable(recent):'<p class="empty">Nenhum lançamento confirmado neste mês.</p>'}</section>`;
