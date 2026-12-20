@@ -36,6 +36,12 @@ O importador de PDF é genérico e reconhece linhas de texto que seguem um padr�
 
 Ainda não há sincronização entre dispositivos, restauração testada de backups, autenticação, gestão de parcelas de reembolso, conciliação automática de créditos, lançamento de proporções compartilhadas, edição do total de fatura existente ou suporte específico para estornos e valores negativos na interface de resumo. Esses pontos precisam de validação antes de substituir a planilha.
 
+## Dados locais de validação
+
+O app procura `public/initial-data.json` apenas quando ainda não existe uma cópia em `localStorage`. Depois de carregar o arquivo, salva os registros no navegador e seleciona o mês mais recente. O nome está no `.gitignore` para evitar incluir dados financeiros no repositório.
+
+Para a validação local de novembro de 2026, os lançamentos do CSV fornecido foram agrupados por mês e cartão, com a categoria `Compartilhado` normalizada para `Compartilhados`. Os totais oficiais das faturas não estavam no CSV. As receitas, despesas fixas e previsões de reembolso também não foram inferidas.
+
 ## Documentação
 
 - [Plano de desenvolvimento](docs/PLANO-DE-DESENVOLVIMENTO.md)

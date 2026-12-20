@@ -2,10 +2,25 @@ import './style.css';
 import { categories, uid, monthOffset, currentMonth, money, parseMoney, totals, seed, suggestCategory } from './domain.js';
 import { readStatement } from './pdf.js';
 
-const KEY = 'money-manager-v1';
-let data;
-try { data = JSON.parse(localStorage.getItem(KEY)) || seed(); } catch { data = seed(); }
-let month = currentMonth(), page = 'overview';
+const KEY = 'money-manager-v2';
+async function loadStartingData() {
+  try {
+    const saved=localStorage.getItem(KEY);
+    if(saved)return JSON.parse(saved);
+    const response=await fetch('/initial-data.json',{cache:'no-store'});
+    if(response.ok){
+      const imported=await response.json();
+      if(imported.version===1&&Array.isArray(imported.invoices)&&Array.isArray(imported.budget)&&Array.isArray(imported.refunds)){
+        localStorage.setItem(KEY,JSON.stringify(imported));
+        return imported;
+      }
+    }
+  } catch { /* First run can proceed with the built-in preview data. */ }
+  return seed();
+}
+let data=await loadStartingData();
+const latestMonth=[...data.invoices.map(i=>i.month),...data.budget.map(b=>b.month),...data.refunds.map(r=>r.month)].sort().at(-1);
+let month=latestMonth||currentMonth(), page='overview';
 const app = document.querySelector('#app'), dialog = document.querySelector('#dialog');
 const escape = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const save = () => { localStorage.setItem(KEY, JSON.stringify(data)); render(); };
