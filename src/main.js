@@ -33,7 +33,7 @@ const shortMonth = m => {
   const [y,n] = m.split('-').map(Number);
   return new Intl.DateTimeFormat('pt-BR',{month:'short'}).format(new Date(y,n-1,1)).replace('.','');
 };
-const colors = ['#286b54','#a6c969','#df9b62','#91a49b'];
+const colors = ['#533afd','#665efd','#ea2261','#9b6829'];
 const button = (label, action, cls = 'primary', extra = '') => `<button class="${cls}" data-action="${action}" ${extra}>${label}</button>`;
 function shell(content) {
   return `<aside class="sidebar">

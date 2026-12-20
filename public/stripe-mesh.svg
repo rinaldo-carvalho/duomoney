@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" fill="none">
+  <defs>
+    <filter id="soft" x="-30%" y="-50%" width="160%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="66"/>
+    </filter>
+    <linearGradient id="wash" x1="0" y1="0" x2="1600" y2="470" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f5e9d4"/>
+      <stop offset=".28" stop-color="#f5e9d4"/>
+      <stop offset=".52" stop-color="#f6f9fc"/>
+      <stop offset=".76" stop-color="#eeedff"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#wash)" d="M0 0h1600v520H0z"/>
+  <g filter="url(#soft)" opacity=".82">
+    <ellipse cx="210" cy="140" rx="250" ry="155" fill="#ffc89c"/>
+    <ellipse cx="610" cy="100" rx="315" ry="150" fill="#f5e9d4"/>
+    <ellipse cx="960" cy="125" rx="330" ry="170" fill="#b9b9f9"/>
+    <ellipse cx="1320" cy="112" rx="260" ry="160" fill="#f96bee"/>
+    <ellipse cx="1510" cy="260" rx="245" ry="158" fill="#ea2261" fill-opacity=".63"/>
+    <ellipse cx="840" cy="320" rx="360" ry="145" fill="#665efd" fill-opacity=".28"/>
+  </g>
+</svg>
